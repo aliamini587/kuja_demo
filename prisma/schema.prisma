@@ -1,0 +1,47 @@
+// Questo Farsi — Prisma schema
+// Static city/quest content lives in src/lib/data.ts (source of truth for display).
+// This DB stores user-generated data: bookings, reviews, leaderboard entries.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Booking {
+  id          String   @id @default(cuid())
+  questId     String
+  questTitle  String
+  city        String
+  playerName  String
+  phone       String
+  email       String?
+  playDate    String
+  players     Int
+  totalPrice  Int
+  status      String   @default("confirmed") // confirmed | cancelled | completed
+  createdAt   DateTime @default(now())
+}
+
+model Review {
+  id          String   @id @default(cuid())
+  questId     String
+  playerName  String
+  rating      Int      // 1..5
+  comment     String
+  createdAt   DateTime @default(now())
+}
+
+model LeaderboardEntry {
+  id              String   @id @default(cuid())
+  playerName      String
+  city            String
+  questsCompleted Int
+  totalPoints     Int
+  createdAt       DateTime @default(now())
+
+  @@unique([playerName, city])
+}
