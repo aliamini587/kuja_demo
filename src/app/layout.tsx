@@ -29,6 +29,13 @@ export const metadata: Metadata = {
     "معمای قتل",
   ],
   authors: [{ name: "Kooja" }],
+  icons: {
+    icon: [
+      { url: "/favicon.jpg", type: "image/jpeg" },
+    ],
+    shortcut: ["/favicon.jpg"],
+    apple: ["/favicon.jpg"],
+  },
   openGraph: {
     title: "کوجا — ماجراجویی شهری",
     description: "شهرها را از طریق ماموریت‌ها و معماها کشف کنید.",

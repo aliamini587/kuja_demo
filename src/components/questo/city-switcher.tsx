@@ -23,6 +23,21 @@ export function CitySwitcher({
 }) {
   const selectedCity = useQuestoStore((s) => s.selectedCity);
   const setSelectedCity = useQuestoStore((s) => s.setSelectedCity);
+  const setSelectedCategory = useQuestoStore((s) => s.setSelectedCategory);
+
+  const handleSelect = (id: CityFilter) => {
+    setSelectedCity(id);
+    setSelectedCategory("all");
+    // Scroll to the quests section so the user sees the filter take effect.
+    // Skip for "all" to avoid surprising scroll when just resetting.
+    if (typeof document !== "undefined" && id !== "all") {
+      setTimeout(() => {
+        document
+          .getElementById("quests")
+          ?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+  };
 
   return (
     <div
@@ -40,7 +55,7 @@ export function CitySwitcher({
             key={opt.id}
             role="tab"
             aria-selected={active}
-            onClick={() => setSelectedCity(opt.id)}
+            onClick={() => handleSelect(opt.id)}
             className={cn(
               "shrink-0 rounded-full font-medium transition-all",
               size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-sm",

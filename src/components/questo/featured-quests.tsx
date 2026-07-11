@@ -3,8 +3,7 @@
 import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { SearchX } from "lucide-react";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CATEGORIES, QUESTS, toFa } from "@/lib/data";
+import { CATEGORIES, CITIES, QUESTS, toFa } from "@/lib/data";
 import { SectionHeading } from "./icons";
 import { QuestCard } from "./quest-card";
 import { useQuestoStore, type CityFilter, type CategoryFilter } from "./store";
@@ -12,8 +11,7 @@ import { cn } from "@/lib/utils";
 
 const CITY_TABS: { id: CityFilter; label: string }[] = [
   { id: "all", label: "همه" },
-  { id: "tehran", label: "تهران" },
-  { id: "isfahan", label: "اصفهان" },
+  ...CITIES.map((c) => ({ id: c.id as CityFilter, label: c.name })),
 ];
 
 export function FeaturedQuests() {
@@ -50,20 +48,26 @@ export function FeaturedQuests() {
 
         {/* Filters */}
         <div className="mt-8 flex flex-col gap-4">
-          {/* City tabs */}
-          <Tabs
-            value={selectedCity}
-            onValueChange={(v) => setSelectedCity(v as CityFilter)}
-            className="mx-auto"
-          >
-            <TabsList className="bg-muted">
-              {CITY_TABS.map((t) => (
-                <TabsTrigger key={t.id} value={t.id} className="px-5">
+          {/* City pills — horizontally scrollable */}
+          <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">
+            {CITY_TABS.map((t) => {
+              const active = selectedCity === t.id;
+              return (
+                <button
+                  key={t.id}
+                  onClick={() => setSelectedCity(t.id)}
+                  className={cn(
+                    "shrink-0 rounded-full border px-4 py-1.5 text-xs font-semibold transition-all sm:text-sm",
+                    active
+                      ? "border-brand bg-brand text-primary-foreground shadow"
+                      : "border-border bg-background text-muted-foreground hover:border-brand/40 hover:text-foreground"
+                  )}
+                >
                   {t.label}
-                </TabsTrigger>
-              ))}
-            </TabsList>
-          </Tabs>
+                </button>
+              );
+            })}
+          </div>
 
           {/* Category pills — horizontally scrollable on mobile */}
           <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0">

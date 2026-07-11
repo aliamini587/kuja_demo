@@ -206,7 +206,7 @@ export function Footer() {
           <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
             ساخته‌شده با
             <Heart className="size-3 fill-rose text-rose" />
-            در تهران و اصفهان
+            در تهران، اصفهان، کیاسر و نوشهر
           </p>
         </div>
       </div>

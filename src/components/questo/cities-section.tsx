@@ -7,12 +7,13 @@ import { CITIES } from "@/lib/data";
 import { toFa } from "@/lib/data";
 import { SectionHeading } from "./icons";
 import { useQuestoStore } from "./store";
+import type { CityId } from "@/lib/types";
 
 export function CitiesSection() {
   const setSelectedCity = useQuestoStore((s) => s.setSelectedCity);
   const setSelectedCategory = useQuestoStore((s) => s.setSelectedCategory);
 
-  const pickCity = (cityId: "tehran" | "isfahan") => {
+  const pickCity = (cityId: CityId) => {
     setSelectedCity(cityId);
     setSelectedCategory("all");
     if (typeof document !== "undefined") {
@@ -32,8 +33,8 @@ export function CitiesSection() {
       <div className="mx-auto max-w-7xl">
         <SectionHeading
           eyebrow="مقاصد"
-          title="دو شهر، بی‌پایان ماجراجویی"
-          subtitle="تهران پویا و اصفهان تاریخی؛ هر کدام با هویت خودشان، شما را به دنیایی از معماها و داستان‌ها می‌برند. شهر مورد نظرتان را انتخاب کنید."
+          title="چهار شهر، بی‌پایان ماجراجویی"
+          subtitle="تهران پویا، اصفهان تاریخی، کیاسر سرسبز و نوشهر ساحلی؛ هر کدام با هویت خودشان، شما را به دنیایی از معماها و داستان‌ها می‌برند. شهر مورد نظرتان را انتخاب کنید."
         />
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">

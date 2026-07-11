@@ -40,7 +40,7 @@ export function Hero() {
         >
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium backdrop-blur">
             <Sparkles className="size-3.5" />
-            ماجراجویی شهری تعاملی در تهران و اصفهان
+            ماجراجویی شهری تعاملی در تهران، اصفهان، کیاسر و نوشهر
           </span>
 
           <h1 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl lg:text-[3.4rem]">
