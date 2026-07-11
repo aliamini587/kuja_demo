@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Compass, Menu, Sparkles } from "lucide-react";
+import { Compass, Menu, Sparkles, ShoppingBag, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -13,8 +13,9 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import { CitySwitcher } from "./city-switcher";
-import { useQuestoStore } from "./store";
+import { useQuestoStore, useCartCount, useLibraryCount } from "./store";
 import { cn } from "@/lib/utils";
+import { toFa } from "@/lib/data";
 
 const NAV_LINKS = [
   { href: "#cities", label: "شهرها" },
@@ -28,6 +29,9 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const setSelectedCity = useQuestoStore((s) => s.setSelectedCity);
   const setSelectedCategory = useQuestoStore((s) => s.setSelectedCategory);
+  const setCartOpen = useQuestoStore((s) => s.setCartOpen);
+  const cartCount = useCartCount();
+  const libraryCount = useLibraryCount();
 
   const onStartClick = () => {
     setSelectedCity("all");
@@ -35,6 +39,10 @@ export function Navbar() {
     if (typeof document !== "undefined") {
       document.getElementById("quests")?.scrollIntoView({ behavior: "smooth" });
     }
+  };
+
+  const onLibraryClick = () => {
+    document.getElementById("library")?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -67,9 +75,42 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Right cluster: city switcher (desktop) + CTA + mobile sheet */}
-        <div className="flex items-center gap-2">
+        {/* Right cluster: city switcher (desktop) + library + cart + CTA + mobile sheet */}
+        <div className="flex items-center gap-1.5 sm:gap-2">
           <CitySwitcher className="hidden md:inline-flex" size="sm" />
+
+          {/* Library button */}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onLibraryClick}
+            aria-label="کتابخانه من"
+            className="relative"
+          >
+            <BookOpen className="size-5" />
+            {libraryCount > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 grid size-4 place-items-center rounded-full bg-teal text-[9px] font-bold text-primary-foreground nums-fa">
+                {toFa(libraryCount)}
+              </span>
+            )}
+          </Button>
+
+          {/* Cart button */}
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setCartOpen(true)}
+            aria-label="سبد خرید"
+            className="relative"
+          >
+            <ShoppingBag className="size-5" />
+            {cartCount > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 grid size-4 place-items-center rounded-full bg-brand text-[9px] font-bold text-primary-foreground nums-fa">
+                {toFa(cartCount)}
+              </span>
+            )}
+          </Button>
+
           <Button
             onClick={onStartClick}
             size="sm"
@@ -119,6 +160,38 @@ export function Navbar() {
                     </Link>
                   </SheetClose>
                 ))}
+                <SheetClose asChild>
+                  <button
+                    onClick={onLibraryClick}
+                    className="flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+                  >
+                    <span className="flex items-center gap-2">
+                      <BookOpen className="size-4 text-teal" />
+                      کتابخانه من
+                    </span>
+                    {libraryCount > 0 && (
+                      <span className="rounded-full bg-teal px-1.5 py-0.5 text-[10px] font-bold text-primary-foreground nums-fa">
+                        {toFa(libraryCount)}
+                      </span>
+                    )}
+                  </button>
+                </SheetClose>
+                <SheetClose asChild>
+                  <button
+                    onClick={() => setCartOpen(true)}
+                    className="flex items-center justify-between rounded-md px-3 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+                  >
+                    <span className="flex items-center gap-2">
+                      <ShoppingBag className="size-4 text-brand" />
+                      سبد خرید
+                    </span>
+                    {cartCount > 0 && (
+                      <span className="rounded-full bg-brand px-1.5 py-0.5 text-[10px] font-bold text-primary-foreground nums-fa">
+                        {toFa(cartCount)}
+                      </span>
+                    )}
+                  </button>
+                </SheetClose>
               </div>
               <div className="mt-auto p-4">
                 <SheetClose asChild>

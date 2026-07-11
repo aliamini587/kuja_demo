@@ -12,6 +12,9 @@ import {
   Check,
   CircleDot,
   Sparkles,
+  ShoppingBag,
+  Play,
+  CheckCircle2,
 } from "lucide-react";
 import {
   Dialog,
@@ -33,6 +36,8 @@ import {
 import { cn } from "@/lib/utils";
 import { Stars } from "./icons";
 import { useQuestoStore } from "./store";
+import { isPlayable } from "@/lib/playable-quests";
+import { toast } from "sonner";
 
 const DIFFICULTY_COLOR = {
   easy: "bg-teal/15 text-teal",
@@ -46,8 +51,15 @@ export function QuestDetailDialog() {
   const closeQuestDetail = useQuestoStore((s) => s.closeQuestDetail);
   const openBooking = useQuestoStore((s) => s.openBooking);
   const openReviews = useQuestoStore((s) => s.openReviews);
+  const addToCart = useQuestoStore((s) => s.addToCart);
+  const cart = useQuestoStore((s) => s.cart);
+  const library = useQuestoStore((s) => s.library);
+  const startPlay = useQuestoStore((s) => s.startPlay);
 
   const quest = activeQuestId ? questById(activeQuestId) : undefined;
+  const inCart = quest ? cart.includes(quest.id) : false;
+  const owned = quest ? library.includes(quest.id) : false;
+  const playable = quest ? isPlayable(quest.id) : false;
 
   return (
     <Dialog
@@ -213,15 +225,73 @@ export function QuestDetailDialog() {
                 </div>
 
                 {/* Price + actions */}
-                <div className="flex flex-col gap-4 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="leading-tight">
-                    <div className="text-xs text-muted-foreground">
-                      قیمت هر نفر
+                <div className="flex flex-col gap-4 border-t border-border pt-4">
+                  <div className="flex flex-row items-center justify-between gap-3">
+                    <div className="leading-tight">
+                      <div className="text-xs text-muted-foreground">
+                        قیمت هر نفر
+                      </div>
+                      <div className="text-xl font-bold text-foreground nums-fa sm:text-2xl">
+                        {faPrice(quest.priceToman)}
+                      </div>
                     </div>
-                    <div className="text-xl font-bold text-foreground nums-fa sm:text-2xl">
-                      {faPrice(quest.priceToman)}
-                    </div>
+                    {playable && (
+                      <Badge className="bg-gold/15 text-gold" variant="secondary">
+                        <Sparkles className="size-3" />
+                        پس از خرید، قابل بازی
+                      </Badge>
+                    )}
                   </div>
+
+                  {/* Primary action */}
+                  {owned ? (
+                    <div className="flex flex-col gap-2">
+                      <div className="flex items-center gap-2 rounded-lg bg-teal/10 px-3 py-2 text-xs text-teal">
+                        <CheckCircle2 className="size-4" />
+                        این کوئست در کتابخانه شماست.
+                        {playable && " می‌توانید همین حالا بازی کنید!"}
+                      </div>
+                      {playable ? (
+                        <Button
+                          onClick={() => {
+                            closeQuestDetail();
+                            startPlay(quest.id);
+                          }}
+                          className="gap-1.5 bg-brand-gradient text-primary-foreground shadow-md hover:opacity-95"
+                        >
+                          <Play className="size-4" />
+                          شروع بازی
+                        </Button>
+                      ) : null}
+                    </div>
+                  ) : (
+                    <Button
+                      onClick={() => {
+                        if (inCart) {
+                          toast("این کوئست از قبل در سبد شماست.");
+                        } else {
+                          addToCart(quest.id);
+                          toast.success("به سبد خرید اضافه شد!");
+                        }
+                      }}
+                      disabled={inCart}
+                      className="gap-1.5 bg-brand-gradient text-primary-foreground shadow-md hover:opacity-95"
+                    >
+                      {inCart ? (
+                        <>
+                          <Check className="size-4" />
+                          در سبد شما
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingBag className="size-4" />
+                          افزودن به سبد
+                        </>
+                      )}
+                    </Button>
+                  )}
+
+                  {/* Secondary actions */}
                   <div className="flex flex-wrap gap-2">
                     <Button
                       variant="outline"
@@ -232,11 +302,12 @@ export function QuestDetailDialog() {
                       دیدن نظرات
                     </Button>
                     <Button
+                      variant="outline"
                       onClick={() => openBooking(quest.id)}
-                      className="gap-1.5 bg-brand text-primary-foreground hover:bg-brand-dark"
+                      className="gap-1.5"
                     >
                       <CalendarCheck className="size-4" />
-                      رزرو این کوئست
+                      رزرو تور
                     </Button>
                   </div>
                 </div>

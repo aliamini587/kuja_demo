@@ -160,3 +160,49 @@ Stage Summary:
 - Project COMPLETE and browser-verified end-to-end. All golden paths work: city/category filtering, quest detail, booking (DB write + leaderboard bump), reviews (DB read/write), leaderboard (live API).
 - Farsi RTL site for Tehran & Isfahan with 16 quests across 8 categories, full landing page, 3 interactive dialogs, and a working backend (Prisma/SQLite).
 - No outstanding errors. Minor optional polish: add `priority`/`loading="eager"` to above-the-fold images to silence LCP warnings (not required for functionality).
+
+---
+Task ID: 5
+Agent: main (Z.ai Code)
+Task: Implement two fully playable quests with cart → checkout → library → play flow
+
+Work Log:
+- Created `src/lib/playable-quests.ts` with rich interactive content for 2 quests:
+  * فرار از شب تهران (t3): 4 steps — neon-sign riddle, Shakespeare text answer, math sum, twist reveal (best-effort forgiving Persian answer normalization).
+  * قاتل چهل‌ستون (i3): 4 steps — poison vessel, suspect "ر.", access-holder, final culprit pick.
+  Each step: story + puzzle (text/choice) + hint + reveal. Finale: title, message, points, certificate text.
+  Helper: `normalizeAnswer` (unifies ی/ک/ه, strips diacritics/punct), `isAnswerCorrect`, `getPlayable`, `isPlayable`.
+- Extended `src/components/questo/store.ts` with persist middleware:
+  * New state: cart[], library[], playProgress{}, playingQuestId, cartOpen, checkoutOpen.
+  * Actions: addToCart, removeFromCart, clearCart, checkout (cart→library), startPlay, exitPlay, advanceStep, completePlay, resetPlay.
+  * Fixed bug: completePlay now also advances currentStep past last step so isFinale=true renders the FinaleView.
+  * partialize persists only cart/library/playProgress (transient UI state not persisted).
+  * Selectors useCartCount/useLibraryCount for navbar badges.
+- Built `cart-sheet.tsx`: slide-in cart with items, totals (faPrice with ٬ separator), per-item remove, checkout CTA, "قابل بازی" badges.
+- Built `checkout-dialog.tsx`: simulated payment (card+name, 1.6s processing, success view with tracking code + amount, auto-moves cart→library).
+- Built `library-section.tsx`: "کوئست‌های من" section (auto-hides when empty), per-quest card with progress bar, completed/in-progress state, "شروع بازی/ادامه بازی/بازی دوباره" buttons, "به‌زودی قابل بازی" for non-playable.
+- Built `play-quest.tsx`: full-screen immersive player overlay (fixed inset-0 z-60):
+  * Header with quest title, step counter (گام X از ۴), city badge, exit.
+  * Progress bar.
+  * StepView: story card with quest image, puzzle card (text input or choice buttons), hint toggle, submit, correct/wrong feedback, reveal + "گام بعدی".
+  * FinaleView: animated trophy, message, points (+۳۵۰/+۴۵۰), certificate card with date, leaderboard-updated note, replay + exit buttons.
+  * Choice buttons show correct/wrong colors; text answers use forgiving Persian normalization.
+- Added `POST /api/leaderboard/add` endpoint (playerName, city, points → upsert LeaderboardEntry). Wired into PlayQuest onCorrect at completion (best-effort fetch).
+- Updated navbar.tsx: added cart + library icon buttons with live badges (Persian numerals), mobile sheet entries for both.
+- Updated quest-detail-dialog.tsx: primary action is now "افزودن به سبد" (or "شروع بازی" if owned & playable); shows "پس از خرید، قابل بازی" badge; secondary "دیدن نظرات" + "رزرو تور".
+- Updated page.tsx: inserted LibrarySection after FeaturedQuests; wired CartSheet, CheckoutDialog, PlayQuest overlays.
+
+Agent Browser verification (desktop 1440x900 + mobile 390x844):
+- Tehran night escape: add-to-cart → cart auto-opens → checkout (fill name, pay ۱۶۵٬۰۰۰ تومان) → success → library shows "شروع بازی" → play overlay step 1/4 → solved all 4 steps (شب / شکسپیر / ۱۰ / هدیه تولد) → finale with trophy + certificate + ۳۵۰ امتیاز → POST /api/leaderboard/add 200.
+- Murder mystery (i3): add-to-cart → checkout ۱۶۰٬۰۰۰ تومان → library → play → solved all 4 (فنجان چای / استاد رضا / آقا محمد / آقا محمد) → finale with ۴۵۰ امتیاز → leaderboard updated live (section shows "بازیکن کوئستو" entry from API).
+- Storage persists across reload (library:["t3","i3"], playProgress with completed:true).
+- Mobile: cart & library nav buttons render, cart opens, layout holds.
+- VLM visual review of finale: Persian text correct, elements balanced, professional design.
+- No page errors; only pre-existing minor LCP warnings on images.
+- Final `bun run lint` clean.
+
+Stage Summary:
+- Two quests now fully playable end-to-end: buy → own → play interactive 4-step story with puzzles → earn certificate + points → live leaderboard.
+- Cart + checkout + library + play all persist in localStorage (zustand persist) so progress survives reload.
+- Murder mystery & Tehran escape both verified solvable with both choice and text-answer puzzle types.
+- Leaderboard reflects completed plays via /api/leaderboard/add.

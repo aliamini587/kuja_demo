@@ -6,6 +6,7 @@ import { StatsBar } from "@/components/questo/stats-bar";
 import { CitiesSection } from "@/components/questo/cities-section";
 import { CategoriesSection } from "@/components/questo/categories-section";
 import { FeaturedQuests } from "@/components/questo/featured-quests";
+import { LibrarySection } from "@/components/questo/library-section";
 import { HowItWorks } from "@/components/questo/how-it-works";
 import { Features } from "@/components/questo/features";
 import { Testimonials } from "@/components/questo/testimonials";
@@ -16,6 +17,9 @@ import { Footer } from "@/components/questo/footer";
 import { QuestDetailDialog } from "@/components/questo/quest-detail-dialog";
 import { BookingDialog } from "@/components/questo/booking-dialog";
 import { ReviewsDialog } from "@/components/questo/reviews-dialog";
+import { CartSheet } from "@/components/questo/cart-sheet";
+import { CheckoutDialog } from "@/components/questo/checkout-dialog";
+import { PlayQuest } from "@/components/questo/play-quest";
 
 export default function Home() {
   return (
@@ -28,6 +32,7 @@ export default function Home() {
         <CitiesSection />
         <CategoriesSection />
         <FeaturedQuests />
+        <LibrarySection />
         <HowItWorks />
         <Features />
         <Testimonials />
@@ -38,10 +43,13 @@ export default function Home() {
 
       <Footer />
 
-      {/* Global dialogs */}
+      {/* Global dialogs & overlays */}
       <QuestDetailDialog />
       <BookingDialog />
       <ReviewsDialog />
+      <CartSheet />
+      <CheckoutDialog />
+      <PlayQuest />
     </div>
   );
 }
