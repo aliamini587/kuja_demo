@@ -23,10 +23,10 @@ export function AppCta() {
               <Smartphone className="size-7" />
             </span>
             <h2 className="text-2xl font-bold sm:text-3xl md:text-4xl">
-              کوئستو را در جیب خود داشته باشید
+              کوجا را در جیب خود داشته باشید
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-sm text-primary-foreground/85 sm:text-base">
-              اپلیکیشن موبایل کوئستو را دانلود کنید، هر زمان و هر کجا آماده بودید،
+              اپلیکیشن موبایل کوجا را دانلود کنید، هر زمان و هر کجا آماده بودید،
               ماجراجویی را آغاز کنید.
             </p>
 

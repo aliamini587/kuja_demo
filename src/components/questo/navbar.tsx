@@ -52,13 +52,13 @@ export function Navbar() {
         <Link
           href="#top"
           className="flex shrink-0 items-center gap-2.5"
-          aria-label="کوئستو — خانه"
+          aria-label="کوجا — خانه"
         >
           <span className="grid size-9 place-items-center rounded-xl bg-brand-gradient text-primary-foreground shadow-md">
             <Compass className="size-5" />
           </span>
           <span className="hidden text-lg font-bold tracking-tight text-foreground sm:inline">
-            کوئستو
+            کوجا
           </span>
         </Link>
 
@@ -138,7 +138,7 @@ export function Navbar() {
                   <span className="grid size-8 place-items-center rounded-lg bg-brand-gradient text-primary-foreground">
                     <Compass className="size-4" />
                   </span>
-                  کوئستو
+                  کوجا
                 </SheetTitle>
               </SheetHeader>
               <div className="flex flex-col gap-1 px-4">

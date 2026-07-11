@@ -16,7 +16,7 @@ export function Testimonials() {
         <SectionHeading
           eyebrow="نظر کاربران"
           title="بازیکنان ما چه می‌گویند؟"
-          subtitle="هزاران نفر با کوئستو شهرهایشان را دوباره کشف کرده‌اند. چند نمونه از تجربه‌های واقعی:"
+          subtitle="هزاران نفر با کوجا شهرهایشان را دوباره کشف کرده‌اند. چند نمونه از تجربه‌های واقعی:"
         />
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

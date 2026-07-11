@@ -52,7 +52,7 @@ export function Hero() {
           </h1>
 
           <p className="max-w-xl text-sm leading-7 text-primary-foreground/85 sm:text-base">
-            با کوئستو، شهر را از طریق ماموریت‌های تعاملی، معماها و شکار گنج
+            با کوجا، شهر را از طریق ماموریت‌های تعاملی، معماها و شکار گنج
             کشف کنید. موبایل خود را بردارید، به میدان بیایید و داستان شهر را
             بازی کنید.
           </p>
@@ -113,7 +113,7 @@ export function Hero() {
           <div className="relative mx-auto aspect-[4/3] w-full max-w-lg overflow-hidden rounded-3xl border border-white/20 shadow-2xl">
             <Image
               src="/images/hero-illustration.jpg"
-              alt="کاوش شهر با کوئستو"
+              alt="کاوش شهر با کوجا"
               fill
               priority
               sizes="(min-width: 1024px) 32rem, 100vw"

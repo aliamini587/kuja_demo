@@ -75,13 +75,13 @@ export function Footer() {
             <Link
               href="#top"
               className="flex items-center gap-2.5"
-              aria-label="کوئستو — خانه"
+              aria-label="کوجا — خانه"
             >
               <span className="grid size-9 place-items-center rounded-xl bg-brand-gradient text-primary-foreground shadow">
                 <Compass className="size-5" />
               </span>
               <span className="text-lg font-bold tracking-tight text-foreground">
-                کوئستو
+                کوجا
               </span>
             </Link>
             <p className="mt-3 text-xs leading-6 text-muted-foreground">
@@ -201,7 +201,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 sm:flex-row">
           <p className="text-[11px] text-muted-foreground nums-fa">
-            © ۱۴۰۳ کوئستو — تمام حقوق محفوظ است.
+            © ۱۴۰۳ کوجا — تمام حقوق محفوظ است.
           </p>
           <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
             ساخته‌شده با

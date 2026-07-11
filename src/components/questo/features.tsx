@@ -72,9 +72,9 @@ export function Features() {
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeading
-          eyebrow="چرا کوئستو؟"
+          eyebrow="چرا کوجا؟"
           title="تجربه‌ای فراتر از یک تور ساده"
-          subtitle="کوئستو شهر را به زمین بازی شما تبدیل می‌کند؛ جایی که هر خیابان، یک معما و هر بنای تاریخی، یک داستان است."
+          subtitle="کوجا شهر را به زمین بازی شما تبدیل می‌کند؛ جایی که هر خیابان، یک معما و هر بنای تاریخی، یک داستان است."
         />
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

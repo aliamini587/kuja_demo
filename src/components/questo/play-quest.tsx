@@ -22,7 +22,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { useQuestoStore } from "./store";
-import { questById, toFa } from "@/lib/data";
+import { questById, toFa, cityName } from "@/lib/data";
 import {
   getPlayable,
   isAnswerCorrect,
@@ -83,7 +83,7 @@ export function PlayQuest() {
         </div>
         <div className="hidden items-center gap-2 sm:flex">
           <Badge className="bg-white/15 text-primary-foreground">
-            {quest.city === "tehran" ? "تهران" : "اصفهان"}
+            {cityName(quest.city)}
           </Badge>
         </div>
       </header>
@@ -136,7 +136,7 @@ export function PlayQuest() {
                       method: "POST",
                       headers: { "Content-Type": "application/json" },
                       body: JSON.stringify({
-                        playerName: "بازیکن کوئستو",
+                        playerName: "بازیکن کوجا",
                         city: quest.city,
                         points: playable.finale.points,
                       }),
@@ -512,7 +512,7 @@ function FinaleView({
             <span>
               تاریخ: <span className="nums-fa">{date}</span>
             </span>
-            <span className="font-semibold text-brand">کوئستو</span>
+            <span className="font-semibold text-brand">کوجا</span>
           </div>
         </div>
       </div>

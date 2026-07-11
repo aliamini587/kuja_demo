@@ -1,4 +1,4 @@
-// Shared types for Questo Farsi
+// Shared types for Kooja Farsi
 
 export type QuestCategory =
   | "sightseeing"
@@ -8,9 +8,10 @@ export type QuestCategory =
   | "treasure"
   | "date"
   | "cafe"
-  | "educational";
+  | "educational"
+  | "responsible";
 
-export type CityId = "tehran" | "isfahan";
+export type CityId = "tehran" | "isfahan" | "kiasar" | "noshahr";
 
 export type Difficulty = "easy" | "medium" | "hard";
 

@@ -14,7 +14,7 @@ import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { useQuestoStore } from "./store";
-import { questById, toFa, faPrice, categoryLabel } from "@/lib/data";
+import { questById, toFa, faPrice, categoryLabel, cityName } from "@/lib/data";
 import { isPlayable } from "@/lib/playable-quests";
 
 export function CartSheet() {
@@ -108,7 +108,7 @@ export function CartSheet() {
                         </div>
                         <p className="mt-0.5 text-[11px] text-muted-foreground">
                           {categoryLabel(q.category)} ·{" "}
-                          {q.city === "tehran" ? "تهران" : "اصفهان"}
+                          {cityName(q.city)}
                         </p>
                         <div className="mt-auto flex items-center justify-between pt-1.5">
                           <span className="text-xs font-bold text-foreground nums-fa">

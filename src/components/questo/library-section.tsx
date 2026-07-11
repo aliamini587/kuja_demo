@@ -13,6 +13,7 @@ import {
   toFa,
   categoryLabel,
   difficultyLabel,
+  cityName,
 } from "@/lib/data";
 import { isPlayable, PLAYABLE_QUESTS } from "@/lib/playable-quests";
 
@@ -116,7 +117,7 @@ export function LibrarySection() {
                     <div className="absolute inset-x-0 bottom-0 p-4 text-white">
                       <span className="text-[11px] text-white/80">
                         {categoryLabel(q.category)} ·{" "}
-                        {q.city === "tehran" ? "تهران" : "اصفهان"}
+                        {cityName(q.city)}
                       </span>
                       <h3 className="mt-0.5 text-base font-bold leading-tight">
                         {q.title}
